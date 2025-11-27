@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des marchés{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card">
+    <div class="section-head">
+      <h2><span class="dot"></span>Liste des marchés</h2>
+      <div class="hint">
+        Consulte les marchés enregistrés et gère leurs informations.
+      </div>
+    </div>
+
+    <div class="actions-top">
+      <a href="{% url 'ajouter_marche' %}" class="button-primary">+ Ajouter un marché</a>
+    </div>
+
+    {% if marches %}
+      <table class="table-style">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Lieu</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in marches %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ c.nom }}</td>
+              <td>{{ c.lieu|default:"—" }}</td>
+              <td>{{ c.description|default:"—" }}</td>
+              <td>
+                <a href="{% url 'modifier_marche' c.id %}" class="btn-edit">Modifier</a>
+                <a href="{% url 'supprimer_marche' c.id %}" class="btn-delete">Supprimer</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Aucun marché enregistré pour le moment.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

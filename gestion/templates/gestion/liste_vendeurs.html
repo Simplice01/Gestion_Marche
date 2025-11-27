@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des vendeurs{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card">
+    <div class="section-head">
+      <h2><span class="dot"></span>Liste des vendeurs</h2>
+      <div class="hint">
+        Gère les vendeurs enregistrés et leurs informations associées aux marchés et catégories.
+      </div>
+    </div>
+
+    <div class="actions-top">
+      <a href="{% url 'ajouter_vendeur' %}" class="button-primary">+ Ajouter un vendeur</a>
+    </div>
+
+    {% if vendeurs %}
+      <table class="table-style">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Âge</th>
+            <th>Catégorie</th>
+            <th>Marché</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in vendeurs %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ v.nom }}</td>
+              <td>{{ v.prenom }}</td>
+              <td>{{ v.age }} ans</td>
+              <td>{{ v.cartegorie.nom|default:"—" }}</td>
+              <td>{{ v.marche.nom|default:"—" }}</td>
+              <td>
+                <a href="{% url 'modifier_vendeur' v.id %}" class="btn-edit">Modifier</a>
+                <a href="{% url 'supprimer_vendeur' v.id %}" class="btn-delete">Supprimer</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Aucun vendeur enregistré pour le moment.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

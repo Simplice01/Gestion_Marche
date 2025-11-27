@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer un marché{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card delete-card">
+    <div class="section-head">
+      <h2><span class="dot danger"></span>Supprimer ce marché</h2>
+      <div class="hint danger-text">
+        Cette action est <strong>irréversible</strong>. Vérifie bien avant de confirmer la suppression.
+      </div>
+    </div>
+
+    <div class="delete-summary">
+      <ul>
+        <li><strong>Nom :</strong> {{ marche.nom }}</li>
+        <li><strong>Localisation :</strong> {{ marche.localisation|default:"—" }}</li>
+        <li><strong>Vendeur :</strong> {{ marche.vendeur|default:"—" }}</li>
+        <li><strong>Catégorie :</strong> {{ marche.cartegorie|default:"—" }}</li>
+      </ul>
+    </div>
+
+    <form method="post" class="delete-form">
+      {% csrf_token %}
+      <div class="button-group">
+        <button type="submit" class="btn-delete-confirm">Oui, supprimer définitivement</button>
+        <a href="{% url 'liste_marches' %}" class="btn-cancel">Annuler</a>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

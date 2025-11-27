@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des catégories{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card">
+    <div class="section-head">
+      <h2><span class="dot"></span>Liste des catégories</h2>
+      <div class="hint">
+        Consulte, modifie ou supprime les catégories disponibles dans la base de données.
+      </div>
+    </div>
+
+    <div class="actions-top">
+      <a href="{% url 'ajouter_cartegorie' %}" class="button-primary">+ Ajouter une catégorie</a>
+    </div>
+
+    {% if cartegories %}
+      <table class="table-style">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in cartegories %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ c.nom }}</td>
+              <td>{{ c.description|default:"—" }}</td>
+              <td>
+                <a href="{% url 'modifier_cartegorie' c.id %}" class="btn-edit">Modifier</a>
+                <a href="{% url 'supprimer_cartegorie' c.id %}" class="btn-delete">Supprimer</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Aucune catégorie enregistrée pour le moment.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

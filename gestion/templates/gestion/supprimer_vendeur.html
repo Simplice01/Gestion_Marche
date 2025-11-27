@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer un vendeur{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card delete-card">
+    <div class="section-head">
+      <h2><span class="dot danger"></span>Supprimer ce vendeur</h2>
+      <div class="hint danger-text">
+        Cette action est <strong>définitive</strong>. Vérifie bien avant de confirmer la suppression.
+      </div>
+    </div>
+
+    <div class="delete-summary">
+      <ul>
+        <li><strong>Nom :</strong> {{ vendeur.nom }}</li>
+        <li><strong>Prénom :</strong> {{ vendeur.prenom }}</li>
+        <li><strong>Âge :</strong> {{ vendeur.age }} ans</li>
+      </ul>
+    </div>
+
+    <form method="post" class="delete-form">
+      {% csrf_token %}
+      <div class="button-group">
+        <button type="submit" class="btn-delete-confirm">
+          Oui, supprimer définitivement
+        </button>
+        <a class="btn-cancel" href="{% url 'liste_vendeurs' %}">
+          Annuler
+        </a>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

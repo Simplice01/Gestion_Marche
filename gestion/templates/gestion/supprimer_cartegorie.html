@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer une catégorie{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card delete-card">
+    <div class="section-head">
+      <h2><span class="dot danger"></span>Supprimer cette catégorie</h2>
+      <div class="hint danger-text">
+        Cette action est <strong>irréversible</strong>. Vérifie bien avant de confirmer la suppression.
+      </div>
+    </div>
+
+    <div class="delete-summary">
+      <ul>
+        <li><strong>Nom :</strong> {{ cartegorie.nom }}</li>
+        <li><strong>Description :</strong> {{ cartegorie.description|default:"—" }}</li>
+      </ul>
+    </div>
+
+    <form method="post" class="delete-form">
+      {% csrf_token %}
+      <div class="button-group">
+        <button type="submit" class="btn-delete-confirm">Oui, supprimer définitivement</button>
+        <a href="{% url 'liste_cartegories' %}" class="btn-cancel">Annuler</a>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un marché{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section-card">
+    <div class="section-head">
+      <h2><span class="dot"></span>Ajouter un marché</h2>
+      <div class="hint">Ajoute un nouveau marché à la base de données — il pourra ensuite accueillir plusieurs vendeurs.</div>
+    </div>
+
+    <form action="" method="post">
+      {% csrf_token %}
+      
+      {% for field in form %}
+        <div class="form-group">
+          <label class="form-label">{{ field.label }}</label>
+          <div class="input-shell">
+            {{ field }}
+          </div>
+          {% if field.errors %}
+            <small style="color:#f87171;">{{ field.errors|join:", " }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="button-primary">Enregistrer</button>
+    </form>
+
+    <div class="mt-16">
+      <a href="{% url 'liste_marches' %}" class="action-link">← Retour à la liste des marchés</a>
+    </div>
+  </section>
+</main>
+{% endblock %}
